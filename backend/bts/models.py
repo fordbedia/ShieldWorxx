@@ -3,6 +3,7 @@ from django.db import models
 # Create your models here.
 class BtsHeadline(models.Model):
     headline = models.TextField()
+    tagline = models.TextField(default='')
     content = models.TextField()
     fb_link = models.URLField()
     yt_link = models.URLField()
