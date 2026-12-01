@@ -19,5 +19,5 @@ class BtsHeadLineView(APIView):
 
 class BtsPostView(APIView):
     def get(self, request):
-        post = get_object_or_404(BtsPost)
-        return Response(BtsPostSerializer(post).data)
+        post = BtsPost.objects.order_by('-created_at').all()
+        return Response(BtsPostSerializer(post, many=True).data)
